@@ -1,4 +1,9 @@
-"""Mobile Addiction MLOps Source Package."""
+"""
+Mobile Addiction MLOps source package.
+
+Keep package initialization lightweight.
+Import individual modules where required.
+"""
 
 from .data_ingestion import data_ingestion
 from .data_validation import DataValidation
