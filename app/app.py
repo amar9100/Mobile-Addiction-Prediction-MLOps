@@ -43,25 +43,55 @@ st.set_page_config(
 
 @st.cache_resource
 def load_champion_model():
-    if not MODEL_PATH.exists():
-        # Streamlit Cloud auto-train fallback if model artifact not in git
-        raw_path = PROJECT_ROOT / "data" / "raw" / "phone_addiction_dataset.csv"
-        if raw_path.exists():
-            from sklearn.ensemble import GradientBoostingRegressor
-            df_raw = pd.read_csv(raw_path)
-            df_raw.columns = [c.lower() for c in df_raw.columns]
-            df_eng = engineer_features(df_raw)
-            X_tr = df_eng[SELECTED_FEATURES]
-            y_tr = df_raw["addiction_level"]
-            fallback_model = GradientBoostingRegressor(
-                n_estimators=100, max_depth=5, random_state=42
+    if MODEL_PATH.exists():
+        try:
+            return joblib.load(MODEL_PATH)
+        except Exception as exc:
+            st.warning(
+                "The saved model was created with an incompatible scikit-learn version. "
+                "Retraining a compatible model now.",
+                icon=":material/warning:",
             )
-            fallback_model.fit(X_tr, y_tr)
-            MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
-            joblib.dump(fallback_model, MODEL_PATH)
-            return fallback_model
-        return None
-    return joblib.load(MODEL_PATH)
+            print(f"[MODEL] Incompatible saved model at {MODEL_PATH}: {exc}")
+
+    # Retrain with the active environment when the artifact is missing or incompatible.
+    from sklearn.ensemble import GradientBoostingRegressor
+
+    X_train_path = PROJECT_ROOT / "data" / "processed" / "X_train.csv"
+    y_train_path = PROJECT_ROOT / "data" / "processed" / "y_train.csv"
+    if X_train_path.exists() and y_train_path.exists():
+        X_tr = pd.read_csv(X_train_path)
+        y_tr = pd.read_csv(y_train_path).iloc[:, 0]
+    else:
+        raw_path = PROJECT_ROOT / "data" / "raw" / "phone_addiction_dataset.csv"
+        if not raw_path.exists():
+            st.error(
+                "No compatible model and no training data are available.",
+                icon=":material/error:",
+            )
+            return None
+        df_raw = pd.read_csv(raw_path)
+        df_raw.columns = [c.lower() for c in df_raw.columns]
+        df_eng = engineer_features(df_raw)
+        X_tr = df_eng[SELECTED_FEATURES]
+        y_tr = df_raw["addiction_level"]
+
+    fallback_model = GradientBoostingRegressor(
+        n_estimators=600,
+        learning_rate=0.06955325730232478,
+        max_depth=6,
+        min_samples_split=10,
+        min_samples_leaf=10,
+        random_state=42,
+    )
+    fallback_model.fit(X_tr, y_tr)
+    MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
+    joblib.dump(fallback_model, MODEL_PATH)
+    st.success(
+        "Compatible model trained and saved successfully.",
+        icon=":material/check_circle:",
+    )
+    return fallback_model
 
 
 @st.cache_data
