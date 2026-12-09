@@ -4,4 +4,4 @@ pandas
 scipy
 scikit-learn
 joblib
-pyarrow==26.0.1
+pyarrow==24.0.0
