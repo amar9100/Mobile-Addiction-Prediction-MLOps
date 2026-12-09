@@ -1,0 +1,12 @@
+2026-12-06 11:34:17,588 - data_preprocessing - INFO - === Starting Data Preprocessing Stage ===
+2026-12-06 11:34:17,588 - data_preprocessing - INFO - Loading ingested dataset from: data\processed\ingested_data.csv
+2026-12-06 11:34:17,741 - data_preprocessing - INFO - Removed 32 duplicate rows. Remaining rows: 5968
+2026-12-06 11:34:17,807 - data_preprocessing - INFO - Cleaned dataset saved to: data\processed\cleaned_data.csv
+2026-12-06 11:34:17,807 - data_preprocessing - INFO - Dropping columns: ['Name', 'Location']
+2026-12-06 11:34:17,825 - data_preprocessing - INFO - Categorical features (2): ['Gender', 'Phone_Usage_Purpose']
+2026-12-06 11:34:17,825 - data_preprocessing - INFO - Numerical features (17): ['Age', 'Daily_Usage_Hours', 'Sleep_Hours', 'Interllectual_Performance', 'Social_Interactions', 'Exercise_Hours', 'Anxiety_Level', 'Depression_Level', 'Self_Esteem', 'Screen_Time_Before_Bed', 'Phone_Checks_Per_Day', 'Apps_Used_Daily', 'Time_on_Social_Media', 'Time_on_Gaming', 'Time_on_Education', 'Family_Communication', 'Weekend_Usage_Hours']
+2026-12-06 11:34:17,830 - data_preprocessing - INFO - Train set shape: (4774, 19) | Test set shape: (1194, 19)
+2026-12-06 11:34:17,853 - data_preprocessing - INFO - Preprocessor saved to: models\preprocessor.joblib
+2026-12-06 11:34:17,921 - data_preprocessing - INFO - Train dataset saved to: data\processed\train.csv (4774 rows)
+2026-12-06 11:34:17,921 - data_preprocessing - INFO - Test dataset saved to: data\processed\test.csv (1194 rows)
+2026-12-06 11:34:17,921 - data_preprocessing - INFO - === Data Preprocessing Completed Successfully ===

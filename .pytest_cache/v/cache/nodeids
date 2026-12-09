@@ -1,0 +1,13 @@
+[
+  "tests/test_data.py::test_preprocessed_splits_exist_and_consistent",
+  "tests/test_data.py::test_raw_dataset_exists_and_valid",
+  "tests/test_model.py::test_batch_inference_and_bounds",
+  "tests/test_model.py::test_model_pipeline_structure",
+  "tests/test_model.py::test_prediction_determinism",
+  "tests/test_model.py::test_single_row_inference",
+  "tests/test_monitoring.py::test_analyze_drift_detects_distribution_shift",
+  "tests/test_monitoring.py::test_analyze_drift_no_drift_when_identical",
+  "tests/test_monitoring.py::test_generate_alert_markdown_creates_valid_report",
+  "tests/test_monitoring.py::test_log_inference_writes_record",
+  "tests/test_monitoring.py::test_send_drift_alert_graceful_without_webhook"
+]

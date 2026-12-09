@@ -1,0 +1,32 @@
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+
+# MLflow
+mlruns/
+mlflow.db
+mlflow.db-journal
+*.sqlite
+*.db
+
+# DVC cache
+.dvc/cache/
+
+# IDE
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db

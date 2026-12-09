@@ -1,0 +1,9 @@
+2026-12-06 11:34:28,905 - model_training - INFO - === Starting Model Training Stage ===
+2026-12-06 11:34:28,905 - model_training - INFO - Loading training data from: data\processed\train.csv
+2026-12-06 11:34:28,924 - model_training - INFO - Loading preprocessor and transforming features...
+2026-12-06 11:34:29,066 - model_training - INFO - Instantiating RandomForestRegressor with params: {'n_estimators': 100, 'max_depth': 10, 'min_samples_split': 5, 'random_state': 42}
+2026-12-06 11:34:29,066 - model_training - INFO - Fitting model on 4774 samples with 25 features...
+2026-12-06 11:34:32,590 - model_training - INFO - Train R^2 score: 0.9843
+2026-12-06 11:34:32,642 - model_training - INFO - Trained model saved to: models\model.joblib
+2026-12-06 11:34:43,645 - model_training - INFO - Training run logged to MLflow at sqlite:///mlflow.db
+2026-12-06 11:34:43,645 - model_training - INFO - === Model Training Completed Successfully ===

@@ -1,0 +1,7 @@
+2026-12-06 11:34:52,411 - model_evaluation - INFO - === Starting Model Evaluation Stage ===
+2026-12-06 11:34:52,411 - model_evaluation - INFO - Loading model, preprocessor, and test dataset...
+2026-12-06 11:34:52,490 - model_evaluation - INFO - Evaluation Metrics: {'rmse': 0.3967, 'mae': 0.2569, 'r2_score': 0.9409, 'mse': 0.1574}
+2026-12-06 11:34:52,495 - model_evaluation - INFO - Metrics written to: reports\metrics.json
+2026-12-06 11:34:52,505 - model_evaluation - INFO - Predictions saved to: reports\predictions.csv
+2026-12-06 11:34:56,419 - model_evaluation - INFO - Evaluation run logged to MLflow at sqlite:///mlflow.db
+2026-12-06 11:34:56,419 - model_evaluation - INFO - === Model Evaluation Completed Successfully ===

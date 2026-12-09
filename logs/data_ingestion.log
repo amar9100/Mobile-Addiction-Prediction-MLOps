@@ -1,0 +1,7 @@
+2026-12-06 11:34:09,217 - data_ingestion - INFO - === Starting Data Ingestion Stage ===
+2026-12-06 11:34:09,217 - data_ingestion - INFO - Reading raw data from: data\raw\phone_addiction_dataset.csv
+2026-12-06 11:34:09,255 - data_ingestion - INFO - Dataset shape: (6000, 22) (Rows: 6000, Cols: 22)
+2026-12-06 11:34:09,264 - data_ingestion - INFO - Missing values count: 0
+2026-12-06 11:34:09,371 - data_ingestion - INFO - Duplicate records count: 32
+2026-12-06 11:34:09,422 - data_ingestion - INFO - Successfully ingested data saved to: data\processed\ingested_data.csv
+2026-12-06 11:34:09,422 - data_ingestion - INFO - === Data Ingestion Completed Successfully ===
